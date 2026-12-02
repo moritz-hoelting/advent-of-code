@@ -13,7 +13,7 @@
       buildInputs = with pkgs; [
         just
 
-        # day-01
+        # day-01 & day-02
         lean
       ];
     };

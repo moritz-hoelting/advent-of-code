@@ -1,0 +1,18 @@
+name = "day-02"
+version = "0.1.0"
+defaultTargets = ["day-02"]
+testDriver = "Day02Tests"
+
+[[lean_lib]]
+name = "Day02"
+
+[[lean_lib]]
+name = "Day02Tests"
+
+[[lean_exe]]
+name = "part-1"
+root = "Part1"
+
+[[lean_exe]]
+name = "part-2"
+root = "Part2"
