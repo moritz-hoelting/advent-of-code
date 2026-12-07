@@ -6,8 +6,7 @@ def instructionValue (c : Char) : Nat :=
   | 'g' => 3
   | 'b' => 4
   | 'v' => 5
-  | _   => 0
-
+  | _ => 0
 
 def distance (a b : Char) : Nat :=
   let diff := instructionValue b + 6 - instructionValue a

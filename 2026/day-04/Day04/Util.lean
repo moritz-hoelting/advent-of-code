@@ -1,12 +1,12 @@
 inductive Color : Type
-| red
-| orange
-| yellow
-| green
-| blue
-| violet
-| none
-deriving Repr, DecidableEq, BEq, Inhabited
+  | red
+  | orange
+  | yellow
+  | green
+  | blue
+  | violet
+  | none
+  deriving Repr, DecidableEq, BEq, Inhabited
 
 def parseColor (c : Char) : Color :=
   match c with
@@ -23,17 +23,14 @@ def parseLine (line : String) : Array Color :=
   (line.toList.map parseColor).toArray
 
 def elementsAtStep (arr : Array Color) (k d : Nat) : List Color :=
-  (List.range arr.size).filterMap fun i =>
-    if i * k + d < arr.size then
-      arr[i * k + d]?
-    else
-      none
+  (List.range arr.size).filterMap fun i => if i * k + d < arr.size then arr[i * k + d]? else none
 
 def hasSingleColor (colors : List Color) : Bool :=
   (colors.filter (fun a => a != Color.none)).eraseDups.length <= 1
 
 def solveCode (code : Array Color) : Nat :=
   let n := code.size
-  (List.range n).find? (fun k =>
-    k > 0 && (List.range k).all (fun d => hasSingleColor (elementsAtStep code k d))
-  ) |>.getD n
+  (List.range n).find?
+      (fun k =>
+        k > 0 && (List.range k).all (fun d => hasSingleColor (elementsAtStep code k d))) |>.getD
+    n
