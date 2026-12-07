@@ -1,0 +1,8 @@
+part1:
+    lake exe part-1
+
+part2:
+    lake exe part-2
+
+test:
+    lake test
